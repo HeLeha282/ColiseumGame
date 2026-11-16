@@ -91,6 +91,7 @@ namespace ColiseumGame
                 {
                     IsCharging = true;
                     chargeTime = 0f;
+                    AudioManager.Sfx("bow_draw", 0.8f, 0.03f, ChargeTime + 0.2f);
                     player.StrafeMode = true;
                 }
                 if (IsCharging)
@@ -127,6 +128,7 @@ namespace ColiseumGame
             player.FaceDirection(AimUtil.CameraForwardFlat());
             int index = Mathf.Clamp(combo, 1, 3) - 1;
             if (swordSwing != null) swordSwing.Play(index);
+            StartCoroutine(DelayedSound(SwordSwing.Attacks[index].windup * 0.8f, index == 2 ? "sword_swing_heavy" : "sword_swing"));
 
             float dmg = SwordDamage;
             bool third = combo >= 3;
@@ -144,8 +146,29 @@ namespace ColiseumGame
         {
             yield return new WaitForSeconds(delay);
             if (!player.IsAlive) yield break;
-            MeleeArc(dmg, config.swordRange, config.swordArc);
+            lastHit = null;
+            if (MeleeArc(dmg, config.swordRange, config.swordArc) > 0 && lastHit != null) AudioManager.Sfx(HitSound(lastHit), lastHit.AimPoint);
             if (SwordLevel >= 5) BladeWave(dmg * 0.7f);
+        }
+
+        private Enemy lastHit;
+        private bool lastHitArmored;
+
+        private IEnumerator DelayedSound(float delay, string sound)
+        {
+            yield return new WaitForSeconds(delay);
+            AudioManager.Sfx(sound, 0.9f);
+        }
+
+        /// <summary>Чем звучит попадание меча: щит спереди, броня, кости скелетов или плоть.</summary>
+        private string HitSound(Enemy e)
+        {
+            if (e.Config.hasShield && !e.IsBrittle && e.IsInFront(transform.position)) return "sword_hit_shield";
+            if (lastHitArmored) return "sword_hit_armor";
+            string n = e.Config.name;
+            if (n.Contains("Walker") || n.Contains("ShieldBearer") || n.Contains("Testudo")) return "sword_hit_bone";
+            if (n.Contains("Golem") || n.Contains("Titan")) return "sword_hit_armor";
+            return "sword_hit_flesh";
         }
 
         /// <summary>Урон дугой перед героем (меч, навыки). Возвращает число задетых.</summary>
@@ -162,6 +185,7 @@ namespace ColiseumGame
                 Vector3 flat = new Vector3(to.x, 0f, to.z);
                 if (flat.magnitude > reach + enemy.Radius) continue;
                 if (arc < 360f && flat.sqrMagnitude > 0.01f && Vector3.Angle(forward, flat) > arc * 0.5f) continue;
+                if (lastHit == null) { lastHit = enemy; lastHitArmored = enemy.Armor > 0f; }
                 HitEnemy(enemy, dmg, element);
                 hits++;
             }
@@ -179,6 +203,7 @@ namespace ColiseumGame
                 Vfx.Text(enemy.AimPoint + Vector3.up, "КАЗНЬ", new Color(1f, 0.3f, 0.3f), 1.2f);
             }
             enemy.TakeDamage(new DamageInfo(dmg, DamageSource.Player, transform.position, element));
+            Narrator.HeroHit();
             if (element != Element.None) Vfx.Flash(enemy.AimPoint, Elements.Color(element), 0.6f, 0.15f);
         }
 
@@ -201,6 +226,7 @@ namespace ColiseumGame
         public void PlayHammerSwing()
         {
             if (hammerVisual != null) StartCoroutine(HammerAnimation());
+            AudioManager.Sfx("hammer_swing", 0.9f);
         }
 
         private IEnumerator HammerAnimation()
@@ -232,6 +258,7 @@ namespace ColiseumGame
             float damage = Mathf.Lerp(config.bowMinDamage * Prog(p => p.BowMultiplier) * BerserkMultiplier, BowMaxDamage, charge);
             int pierce = BowLevel >= 3 ? 2 : 0;
 
+            AudioManager.Sfx("bow_release", 0.9f);
             Shoot(origin, dir, speed, damage, pierce);
             if (BowLevel >= 5 && charge >= 0.95f)
             {

@@ -115,6 +115,9 @@
 - Звуки подбираются в **SoundLab** (`Tools/SoundLab/index.html`): анимация на каждый SFX, черновики —
   `ArtSource/Audio/Drafts/` (не в git), выбранные — `Assets/_Project/Audio/SFX/<Папка>/`. После правки промтов —
   `python Tools/SoundLab/gen_data.py`.
+- **Звук** (`Scripts/Audio`): `AudioManager.Sfx("имя")` / `Sfx("имя", позиция)` — по имени файла из `Assets/_Project/Audio`
+  (варианты `_01.._0N` выбираются случайно), `Narrator` — реплики по событиям и музыка. Новые файлы: в папку
+  `звуки для игры` → `python Tools/import_sounds.py` (раскладывает и обновляет субтитры `Resources/Audio/VoiceLines.txt`).
 - Автотесты через MCP: `PlaytestBot` (только в редакторе) — бот-игрок, жмёт клавиши через очередь Input System,
   сам строит/качает башни, берёт перки, жмёт E у боссов, запускает волны (поля `speed`, `difficulty`, `endlessWaves`).
   Добавлять в Play Mode отдельным вызовом ПОСЛЕ входа в Play Mode. Отчёт — строки `BOT_WAVE` в Editor.log.

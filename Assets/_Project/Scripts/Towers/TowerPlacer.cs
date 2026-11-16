@@ -124,6 +124,8 @@ namespace ColiseumGame
             Vfx.Ring(at, new Color(1f, 0.85f, 0.4f), 3f, 0.5f);
             Vfx.Flash(at + Vector3.up * 0.3f, new Color(0.85f, 0.75f, 0.6f), 1.6f, 0.3f);
             GetComponent<PlayerCombat>()?.PlayHammerSwing();
+            AudioManager.Sfx("tower_build", at, 1f, 0.03f);
+            Narrator.TowerBuilt();
         }
 
         // ---------- призрак

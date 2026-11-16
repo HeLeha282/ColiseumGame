@@ -1,0 +1,131 @@
+# Автоматически из ArtSource/Audio/AUDIO_PROMPTS.md (python Tools/import_sounds.py): имя<TAB>персонаж<TAB>субтитр
+intro_01	Janus	Проснись, чужеземец. Ты не спишь… хотя и хотел бы.
+intro_02	Hero	Где я?.. Это что… Колизей?!
+intro_03	Janus	Арена, что стоит между мирами. Боги любят зрелища, а здешние бойцы им наскучили. Я открыл врата – и выбрал тебя.
+intro_04	Hero	ВЫБРАЛ?! КТО ТЫ ВООБЩЕ ТАКОЙ?! ВЕРНИ МЕНЯ ОБРАТНО. У меня завтра пересдача!
+intro_05	Janus	Кто я? Янус, двуликий бог врат. Одним ликом я смотрю в твой мир, другим – в этот. А пересдача… что ж, тогда тебе стоит поторопиться. Эти врата – твоя единственная дорога домой.
+intro_06	Janus	Тридцать волн тварей придут, чтобы разбить их. Выстоишь – я открою путь назад. Падут врата – останешься здесь навсегда.
+intro_07	Hero	А если я откажусь?
+intro_08	Janus	Тогда арена решит за тебя. Возьми молот – строй башни. Возьми меч – сражайся. И помни: боги смотрят.
+intro_09	Janus	…Не разочаруй меня, как предыдущий.
+intro_10	Hero	«КАК ПРЕДЫДУЩИЙ»? ЭЙ! Что значит – как ПРЕДЫДУЩИЙ?!
+intro_11	Announcer	Боги Олимпа! Сегодня на арене – чужеземец из далёкого мира! Да начнутся игры!
+tut_prepare_janus	Janus	Пока тихо – строй. Возьми молот, клавиша три. Башни не устают, в отличие от тебя.
+tut_prepare_hero	Hero	Строить башни посреди Колизея… Ладно. Как в стратегии. Я в такое играл.
+tut_build_janus	Janus	Молот слушается тебя. Ни один гладиатор здесь так не умел.
+tut_build_hero	Hero	Вот это я понимаю – «игровой опыт»!
+tut_wave1_janus	Janus	Слышишь горн? Это скелеты легиона. Мертвецы, что не знают поражения… пока не встретят меч.
+tut_wave1_hero	Hero	Школьные занятия Кендо, не подведите..
+tut_mark_janus	Janus	Каждый твой удар оставляет метку. Башни бьют помеченных сильнее. Сражайтесь вместе.
+tut_wave1_clear_hero	Hero	Я жив? Я правда это сделал?!
+tut_wave1_clear_janus	Janus	Одна из тридцати. Не празднуй слишком рано.
+tut_levelup_janus	Janus	Боги заметили тебя. Их дары ждут – открой их, клавиша Tab.
+tut_levelup_hero	Hero	Прокачка! Ну хоть что-то здесь работает как надо!
+tut_shield_janus	Janus	Башни не пробьют щит спереди. Зайди сбоку – или ударь сам.
+tut_flyer_janus	Janus	Гарпии летят прямо к вратам. Лук – клавиша два. Целься выше.
+tut_flyer_hero	Hero	Кюдо, мой любимый клуб стрельбы из лука. Пригодился!)
+tut_satyr_janus	Janus	Сатиры перепрыгивают баррикады. Не надейся на дерево.
+tut_mage_janus	Janus	Маги бьют издалека. Огонь против льда, лёд против огня.
+tut_elements_hero	Hero	Огонь плюс лёд – и он разлетелся?! Ладно, это было круто.
+tut_portal_hit_janus	Janus	Они у врат. Каждая трещина – шаг прочь от дома.
+tut_death_janus	Janus	Арена не отпускает так просто. Вставай, ронин.
+tut_death_hero	Hero	Ронин… Даже здесь меня так называют.
+tut_early_janus	Janus	Смелые зовут следующую волну раньше. Боги щедры к смелым.
+hero_wave_start_01	Hero	Ну, понеслось.
+hero_wave_start_02	Hero	Вместо подготовки к экзамену… вот это.
+hero_wave_start_03	Hero	Я готов. Наверное.
+hero_wave_clear_01	Hero	Ещё одна. Ещё чуть-чуть до дома.
+hero_wave_clear_02	Hero	Сенсей бы мной гордился.
+hero_wave_clear_03	Hero	Мама думает, что я в библиотеке…
+hero_build_01	Hero	Здесь будет башня.
+hero_build_02	Hero	Отлично встала.
+hero_levelup_01	Hero	Я стал сильнее.
+hero_levelup_02	Hero	Вот бы на экзамене так.
+hero_low_hp	Hero	Нужно… отступить…
+hero_ult	Hero	Разлом Пустоты!
+hero_ult_storm	Hero	Алая буря!
+hero_ult_zero	Hero	Абсолютный ноль.
+hero_finisher	Hero	Это конец!
+hero_portal_low	Hero	Нет-нет-нет! Только не врата!
+janus_wave_clear_01	Janus	Боги довольны. Продолжай.
+janus_wave_clear_02	Janus	Ты удивляешь даже меня, ронин.
+janus_portal_low	Janus	Врата трещат! Защищай их – или забудь о доме!
+ann_wave_01	Announcer	БОГИ! смотриите! Новая волна... выходит на АРЕНУ!
+ann_wave_02	Announcer	Твари идут!! Устоит ли чужеземец?
+ann_wave_03	Announcer	Пусть арена услышит звон стали!
+ann_wave_clear_01	Announcer	Волна отбита! Боги рукоплещут!
+ann_wave_clear_02	Announcer	Чужеземец всё ещё стоит! Кто бы мог подумать!
+ann_clean_wave	Announcer	Ни единой трещины на вратах! Великолепно!
+ann_boss	Announcer	Затихните, боги… На арену выходит чемпион.
+ann_new_enemy	Announcer	А вот этого зверя арена ещё не видела!
+ann_minotaur	Announcer	Из лабиринта Крита – Минотавр! Сокрушитель героев!
+minotaur_intro	Minotaur	Пришелец Януса… Мелкий. Тощий. Я растопчу тебя, как всех до тебя!
+hero_vs_minotaur	Hero	Бык в броне… Кендо такому точно не учит.
+minotaur_taunt_01	Minotaur	Твои стрелы – щекотка для моей брони!
+minotaur_taunt_02	Minotaur	Беги, букашка… беги!
+minotaur_armor	Minotaur	Моя броня! Ты за это заплатишь!
+hero_minotaur_armor	Hero	Вот так-то лучше!
+minotaur_death	Minotaur	Лабиринт… пал…
+janus_after_minotaur	Janus	Первый чемпион арены пал. Боги сделали ставки… и многие проиграли.
+ann_cerberus	Announcer	Страж подземного мира! Трёхглавый Цербер!
+cerberus_intro	Cerberus	Мы… стережём… врата. Чужие… врата… не нужны.
+hero_vs_cerberus	Hero	Три головы?! А кормить его кто будет?!
+cerberus_head	Cerberus	Одна голова… остальные… ГОЛОДНЫ!
+hero_cerberus_hint	Hero	Огненную – льдом, ледяную – огнём… как задачка по химии.
+cerberus_death	Cerberus	Врата… открыты…
+janus_after_cerberus	Janus	Даже Цербер не удержал тебя. Тот, кто был до тебя, тоже прошёл этот путь…
+hero_ask_janus_1	Hero	Тот, кто был до меня? Янус, кто это был?
+janus_avoid_1	Janus	Готовься к следующей волне.
+ann_hydra	Announcer	Из болот Лерны – бессмертная Гидра!
+hydra_intro	Hydra	Ссруби одну голову… и вырасстут две! Сссмешной маленький ронин!
+hero_vs_hydra	Hero	Читал про тебя. Нужен огонь. Много огня.
+hydra_regrow	Hydra	Ещё голова! Ещё сссильнее!
+hydra_burned	Hydra	Огонь! Нет! Не огонь!
+hero_hydra_burn	Hero	Говорил же – огонь.
+hydra_death	Hydra	Ссслишком… много… огня…
+janus_after_hydra	Janus	Половина пути позади. Боги начинают ставить на тебя.
+hero_halfway	Hero	Половина… Держись, пересдача. Я иду.
+ann_medusa	Announcer	Не смотрите ей в глаза, боги! Горгона Медуза!
+medusa_intro	Medusa	Новая игрушка Януса… Посмотри мне в глаза, мальчик. Только раз.
+hero_vs_medusa	Hero	Главное – не смотреть. Не смотреть… Блин, я посмотрел.
+medusa_gaze	Medusa	Застынь… навеки.
+medusa_taunt	Medusa	Твои башни теперь – мои статуи.
+hero_unpetrify	Hero	Нет уж, башня мне ещё нужна!
+medusa_secret	Medusa	Знаешь, кем был тот, кто стоял здесь до тебя? Янус тебе не сказал?
+medusa_stagger	Medusa	Нет… не смей…
+medusa_death	Medusa	Спроси Януса… о Титане…
+hero_ask_janus_2	Hero	Янус! Что ещё за Титан?!
+janus_avoid_2	Janus	…Скоро узнаешь. Он ждёт тебя в конце.
+ann_harpy_queen	Announcer	Владычица неба! Королева гарпий!
+harpy_queen_intro	HarpyQueen	Небо принадлежит мне! Ползай в пыли, пришелец!
+hero_vs_harpy_queen	Hero	Сбить на землю – и не дать взлететь. Как воздушный змей, только злой.
+harpy_queen_summon	HarpyQueen	Сёстры! Растерзайте его!
+harpy_queen_grounded	HarpyQueen	Земля! Нет! Только не земля!
+hero_wings	Hero	Больше не взлетишь!
+harpy_queen_death	HarpyQueen	Небо… без меня…
+janus_after_harpy	Janus	Последний чемпион ждёт тебя. Он… был моим. Как ты сейчас.
+hero_realize	Hero	Предыдущий… Это Титан. Он тоже хотел домой?
+janus_answer	Janus	Он не выстоял. Врата пали. И арена сделала его своим.
+ann_titan	Announcer	Боги… встаньте. Последний чемпион арены. Титан!
+titan_intro	Titan	Ещё один… Он и тебе обещал дорогу домой, мальчик?
+hero_vs_titan	Hero	Обещал. И я дойду. В отличие от тебя.
+titan_reply	Titan	Я тоже так говорил. Тысячу лет назад.
+titan_phase2	Titan	Огонь и лёд… склонятся передо мной.
+hero_titan_phase2	Hero	Тогда я ударю тем, что не склонится!
+titan_taunt	Titan	Посмотри на эти стены. Здесь все однажды остаются.
+titan_kneel	Titan	Ты… поставил меня… на колени?
+hero_titan_finish	Hero	Прости. Мне нужно домой!
+titan_death	Titan	Наконец… свобода… Иди, мальчик. Не оглядывайся.
+ann_victory	Announcer	Тридцать волн! Боги Олимпа приветствуют нового чемпиона арены!
+janus_victory	Janus	Ты сделал то, что не смог никто. Врата открыты, ронин. Ты свободен.
+hero_victory	Hero	Свободен… А экзамен? Я ведь проспал пересдачу, да?
+janus_offer_endless	Janus	Или… останься ещё ненадолго. Боги хотят большего.
+hero_endless	Hero	Ладно, ещё пара волн. Экзамен всё равно уже проспал.
+ann_endless	Announcer	Бесконечная битва! Сколько продержится чемпион?!
+janus_defeat	Janus	Врата пали… Теперь ты принадлежишь арене. Как и он.
+hero_defeat	Hero	Нет… Только не так…
+ann_defeat	Announcer	Портал пал… Арена погрузилась во тьму.
+act2_janus	Janus	Теперь враги умнее. Некоторые пойдут другой дорогой – развилками.
+act2_hero	Hero	Как будто сложность в игре подняли. Ну конечно.
+act3_janus	Janus	Арена злится. Сильнейшие пойдут в броне и с дарами богов. Будь готов.
+act3_hero	Hero	Девять волн до дома. Я не остановлюсь.

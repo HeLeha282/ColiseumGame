@@ -56,6 +56,7 @@ namespace ColiseumGame
                 {
                     if (hit.Contains(enemy)) continue;
                     hit.Add(enemy);
+                    AudioManager.Sfx("arrow_hit_flesh", h.point, 0.9f);
                     if (owner != null) owner.HitEnemy(enemy, damage, element);
                     else enemy.TakeDamage(new DamageInfo(damage, DamageSource.Player, transform.position, element));
                     if (pierce-- > 0) { damage *= 0.8f; continue; }
@@ -64,6 +65,7 @@ namespace ColiseumGame
                 }
                 transform.position = h.point;
                 stuck = true;
+                AudioManager.Sfx("arrow_hit_stone", h.point, 0.8f);
                 Destroy(gameObject, stuckLifetime);
                 return;
             }

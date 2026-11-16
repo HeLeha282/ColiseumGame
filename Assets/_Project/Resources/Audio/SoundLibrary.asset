@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bfcd343e4e4b0c9b1c1e6e02850fec, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: 
+  entries:
+  - name: ann_boss
+    folder: Voice/Announcer
+    clip: {fileID: 8300000, guid: 84f8ab9916f6424e9cd016611413d4b2, type: 3}
+  - name: ann_clean_wave
+    folder: Voice/Announcer
+    clip: {fileID: 8300000, guid: 52ab4f7003574eeeb73058c75ec43b6f, type: 3}
+  - name: ann_new_enemy
+    folder: Voice/Announcer
+    clip: {fileID: 8300000, guid: 3b713c38b1bb49488df8cca1bd32ccdc, type: 3}
+  - name: ann_wave_01
+    folder: Voice/Announcer
+    clip: {fileID: 8300000, guid: c2884867f4e3420694be1fb80a26e6fd, type: 3}
+  - name: ann_wave_02
+    folder: Voice/Announcer
+    clip: {fileID: 8300000, guid: c30216afc2994a3caef2377c9e2fa7ed, type: 3}
+  - name: ann_wave_03
+    folder: Voice/Announcer
+    clip: {fileID: 8300000, guid: 708e5223f0a84c26afbe74d79cc14b4c, type: 3}
+  - name: ann_wave_clear_01
+    folder: Voice/Announcer
+    clip: {fileID: 8300000, guid: fd39f9d32eb342959ae9913aa504f805, type: 3}
+  - name: ann_wave_clear_02
+    folder: Voice/Announcer
+    clip: {fileID: 8300000, guid: be746b0ba2014f51b9efd916ace451cd, type: 3}
+  - name: arrow_hit_flesh
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: e011a798ccdd43e0b95c56cc4bf9f931, type: 3}
+  - name: arrow_hit_stone
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 115e90336c5f4b678d7dade63565aed8, type: 3}
+  - name: bow_draw
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 8a507839fae842349811eea2a2d48fa7, type: 3}
+  - name: bow_release
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 2102637a6b6248ccbb2e61149f7742dc, type: 3}
+  - name: footstep_stone
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 3fce11fde3da47bd8f2e5e9b4a840afb, type: 3}
+  - name: hammer_swing
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: f4eae7ff62f647d6843a621925864875, type: 3}
+  - name: intro_02
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: ecb87b57095549109784834623657ea0, type: 3}
+  - name: intro_04
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: f5db298dacb24ce4a72e6b037fd6d032, type: 3}
+  - name: intro_07
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: cbc1e8b9c4224fcfbf7f42b49bd00544, type: 3}
+  - name: intro_10
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: aa876e6aa09a4f5094b6a46e2a5c1af5, type: 3}
+  - name: intro_11
+    folder: Voice/Announcer
+    clip: {fileID: 8300000, guid: 88e9b8d2c33d442da55ddf01537bff54, type: 3}
+  - name: music_battle_1
+    folder: Music
+    clip: {fileID: 8300000, guid: 7cd31d0fe28f483498fd03ff53f5fb43, type: 3}
+  - name: sword_dash
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: ba377bb4c25241e389b00c89a6e439e7, type: 3}
+  - name: sword_hit_armor
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 477334c69809436bad347db4df051604, type: 3}
+  - name: sword_hit_bone
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 0423813fd39e48abba77d7c4ae75cce1, type: 3}
+  - name: sword_hit_flesh
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 14723447324a4298b28bc9b027dcc643, type: 3}
+  - name: sword_hit_shield
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 3e36233324514fec9a27a0c057e69569, type: 3}
+  - name: sword_swing
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: e09f0075e4b94cb9a63064bbd5b00cfe, type: 3}
+  - name: sword_swing_heavy
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: a61751493cfb46ebb9058c4e8fc0e9c5, type: 3}
+  - name: tower_build
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 9edcc671696b4efba10ed5c5c45f374c, type: 3}
+  - name: tut_build_hero
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: b69644feb49b41aaa7fd97069216c1c1, type: 3}
+  - name: tut_death_hero
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: 4eeeb97495f147d7bee432411c0992eb, type: 3}
+  - name: tut_elements_hero
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: 7d705d26b8f145d3be3951d7b6bbe927, type: 3}
+  - name: tut_flyer_hero
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: 4f89c8d463af4a119f2e78fd52b1b83c, type: 3}
+  - name: tut_levelup_hero
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: 845a2db3f3f14c038d221f749ae00027, type: 3}
+  - name: tut_prepare_hero
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: 40ebd36e9dd04f6f8a8e5c25073106d7, type: 3}
+  - name: tut_wave1_clear_hero
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: 81ca1ad7876b4b3bb3921812a6beffe1, type: 3}
+  - name: tut_wave1_hero
+    folder: Voice/Hero
+    clip: {fileID: 8300000, guid: 7286d7e2238e422e9c98497457f3dda6, type: 3}

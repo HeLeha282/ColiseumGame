@@ -96,12 +96,27 @@ namespace ColiseumGame
             }
             external = Vector3.MoveTowards(external, Vector3.zero, dt * 15f);
             controller.Move(velocity * dt);
+            Footsteps(move * speed, dt);
 
             grounded = controller.isGrounded;
             if (!grounded && wasGrounded) airStartY = transform.position.y;
             if (!wasGrounded && grounded) Landed?.Invoke(Mathf.Max(0f, airStartY - transform.position.y));
             if (!grounded) airStartY = Mathf.Max(airStartY, transform.position.y);
             wasGrounded = grounded;
+        }
+
+        private float stepDistance;
+
+        /// <summary>Шаг каждые ~2 м пути по земле (при беге — реже по счёту, но громче).</summary>
+        private void Footsteps(Vector3 planar, float dt)
+        {
+            if (!controller.isGrounded || dashTime > 0f || planar.sqrMagnitude < 0.25f) { stepDistance = 1.4f; return; }
+            float speed = planar.magnitude;
+            bool sprint = speed > config.walkSpeed * 1.1f;
+            stepDistance += speed * dt;
+            if (stepDistance < (sprint ? 2.6f : 2f)) return;
+            stepDistance = 0f;
+            AudioManager.Sfx("footstep_stone", sprint ? 0.55f : 0.4f, 0.1f, 0.35f);
         }
 
         public void FaceDirection(Vector3 direction)
@@ -117,6 +132,7 @@ namespace ColiseumGame
             if (direction.sqrMagnitude < 0.001f) direction = transform.forward;
             dashVelocity = direction.normalized * (distance / Mathf.Max(0.05f, time));
             dashTime = time;
+            AudioManager.Sfx("sword_dash", 0.8f);
         }
 
         /// <summary>Подбросить героя (Удар с неба).</summary>

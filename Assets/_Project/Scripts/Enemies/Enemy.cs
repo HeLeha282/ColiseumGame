@@ -33,6 +33,8 @@ namespace ColiseumGame
         /// <summary>Тип врага впервые появился в этом забеге (для карточки-подсказки).</summary>
         public static event System.Action<EnemyConfig> FirstSeen;
         private static readonly HashSet<EnemyConfig> Seen = new HashSet<EnemyConfig>();
+        /// <summary>Враг погиб (для реплик боссов).</summary>
+        public static event System.Action<Enemy> Killed;
 
         [SerializeField] private EnemyConfig config;
         [SerializeField] private WorldHealthBar healthBar;
@@ -210,6 +212,7 @@ namespace ColiseumGame
             Vfx.Text(AimPoint + Vector3.up * 1.1f, Elements.Name(reaction), Color.white, 1.4f);
             if (Tower.SlowsReactionsAt(transform.position)) Slow(0.3f, 2f);
             PlayerProgression.Instance?.OnReaction(cause.Source == DamageSource.Player);
+            Narrator.ReactionHappened();
             switch (reaction)
             {
                 case Reaction.Shatter:
@@ -400,6 +403,7 @@ namespace ColiseumGame
                 gm.GrantKillReward(AimPoint, Mathf.RoundToInt(config.essenceReward * (IsBoss ? 1f : Mathf.Sqrt(HpMultiplier))));
             }
             PlayerProgression.Instance?.AddGlory(config.gloryReward * (Elite != EliteModifier.None ? 2 : 1));
+            Killed?.Invoke(this);
 
             float explR = config.deathExplosionRadius, explD = config.deathExplosionDamage;
             if (Elite.HasFlag(EliteModifier.Exploding)) { explR = Mathf.Max(explR, 3f); explD = Mathf.Max(explD, 20f); }

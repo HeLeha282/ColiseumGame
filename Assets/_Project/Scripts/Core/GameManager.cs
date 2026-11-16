@@ -51,6 +51,10 @@ namespace ColiseumGame
         public event Action PhaseChanged;
         public event Action EssenceChanged;
         public event Action<string> MessageShown;
+        /// <summary>Началась волна (номер с 1, конфиг) — и обычная, и досрочный вызов.</summary>
+        public event Action<int, WaveConfig> WaveStarted;
+        /// <summary>Все волны боя отбиты; true — портал не получил урона.</summary>
+        public event Action<bool> WaveCleared;
 
         private readonly List<(int bonus, int glory)> pending = new List<(int, int)>();
         private float portalHpAtWaveStart;
@@ -161,6 +165,7 @@ namespace ColiseumGame
             WaveIndex++;
             ShowMessage(string.IsNullOrEmpty(wave.title) ? $"Волна {WaveIndex} началась!" : $"Волна {WaveIndex}: {wave.title}");
             Spawner.Run(wave, hp, OnWavesCleared);
+            WaveStarted?.Invoke(WaveIndex, wave);
         }
 
         private void OnWavesCleared()
@@ -177,6 +182,7 @@ namespace ColiseumGame
             PlayerProgression.Instance?.AddGlory(glory);
             if (portal != null) portal.Health.Heal(portal.Health.Max * balance.portalRegenPercent);
             ShowMessage($"Волна {WaveIndex} пройдена! +{bonus} эссенции" + (clean ? " (без урона порталу: +бонус)" : ""));
+            WaveCleared?.Invoke(clean);
             if (!Endless && WaveIndex >= WaveCount) SetPhase(GamePhase.Victory);
             else SetPhase(GamePhase.Preparation);
         }
