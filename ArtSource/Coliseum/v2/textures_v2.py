@@ -12,7 +12,7 @@ import os
 import numpy as np
 import bpy
 
-V2_DIR = os.path.join(r"C:\Users\А ну типо да\Desktop\ColizeunGame\ArtSource\Coliseum\v2")
+V2_DIR = os.path.dirname(os.path.abspath(__file__))
 TEX_DIR = os.path.join(V2_DIR, "Textures")
 
 

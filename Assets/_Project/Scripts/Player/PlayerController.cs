@@ -20,7 +20,7 @@ namespace ColiseumGame
         public bool IsGrounded => controller.isGrounded;
         public float RespawnTimeLeft { get; private set; }
         public bool StrafeMode { get; set; }
-        /// <summary>Вызывается в момент приземления (Удар с неба), с высотой падения.</summary>
+        /// <summary>Вызывается в момент приземления (Удар в прыжке), с высотой падения.</summary>
         public event System.Action<float> Landed;
 
         private CharacterController controller;
@@ -135,9 +135,18 @@ namespace ColiseumGame
             AudioManager.Sfx("sword_dash", 0.8f);
         }
 
-        /// <summary>Подбросить героя (Удар с неба).</summary>
+        /// <summary>Подбросить героя (Удар в прыжке).</summary>
         public void Leap(Vector3 horizontal, float upSpeed)
         {
+            dashTime = 0f;
+            if (!IsGrounded || verticalVelocity > 0f)
+            {
+                verticalVelocity = -19f;
+                external = Vector3.zero;
+                wasGrounded = false;
+                airStartY = Mathf.Max(airStartY, transform.position.y);
+                return;
+            }
             verticalVelocity = upSpeed;
             external = horizontal;
             airStartY = transform.position.y;

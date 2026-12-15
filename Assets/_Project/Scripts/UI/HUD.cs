@@ -44,6 +44,15 @@ namespace ColiseumGame
         private void Start()
         {
             gm = GameManager.Instance;
+            readyButton.image.color = new Color(.08f,.42f,.38f);
+            waveText.fontSize = 34;
+            waveText.color = new Color(1f,.86f,.57f);
+            foreach (var label in new[] { playerHpText, portalHpText, messageText, promptText })
+            {
+                var shadow = label.gameObject.AddComponent<Shadow>();
+                shadow.effectDistance = new Vector2(1,-2);
+                shadow.effectColor = new Color(0,0,0,.8f);
+            }
             readyButton.onClick.AddListener(() => gm.StartWave());
             restartButton.onClick.AddListener(() => gm.Restart());
             gm.MessageShown += ShowMessage;
@@ -99,15 +108,15 @@ namespace ColiseumGame
             var player = PlayerController.Instance;
             if (player != null)
             {
-                SetFill(playerHpFill, player.Health.Fraction);
-                playerHpText.text = $"Игрок  {player.Health.Current:0}/{player.Health.Max:0}";
+                UIFactory.SetHealth(playerHpFill, player.Health.Fraction, new Color(.12f,.62f,.44f));
+                playerHpText.text = $"Рэн  {player.Health.Current:0}/{player.Health.Max:0}";
                 centerText.text = player.IsAlive ? "" : $"Вы погибли. Возрождение через {Mathf.CeilToInt(player.RespawnTimeLeft)}…";
             }
 
             var portal = Portal.Instance;
             if (portal != null)
             {
-                SetFill(portalHpFill, portal.Health.Fraction);
+                UIFactory.SetHealth(portalHpFill, portal.Health.Fraction, new Color(.08f,.58f,.78f));
                 portalHpText.text = $"Портал  {portal.Health.Current:0}/{portal.Health.Max:0}";
             }
 
@@ -116,8 +125,8 @@ namespace ColiseumGame
             string phase = gm.Phase switch
             {
                 GamePhase.Setup => "Выбор сложности",
-                GamePhase.Preparation => "Подготовка — 3: молоток, Tab: герой, G: начать волну",
-                GamePhase.Wave => $"Бой — врагов: {gm.Spawner.Alive + gm.Spawner.RemainingToSpawn}" + (gm.CanCallEarly ? "  ·  <color=#FFD36B>G — следующая волна досрочно (+бонус)</color>" : "  ·  3: молоток, Tab: герой"),
+                GamePhase.Preparation => "Подготовка   ·   3 — стройка   ·   Tab — герой   ·   G — бой",
+                GamePhase.Wave => $"Бой — врагов: {gm.Spawner.Alive + gm.Spawner.RemainingToSpawn}" + (gm.CanCallEarly ? "  ·  <color=#FFD36B>G — вызвать волну с бонусом</color>" : "  ·  3: молоток, Tab: герой"),
                 GamePhase.Victory => "Победа",
                 _ => "Поражение"
             };

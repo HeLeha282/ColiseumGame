@@ -7,6 +7,14 @@ namespace ColiseumGame
     /// <summary>Создание простых элементов uGUI из кода (панели, тексты, кнопки, полоски).</summary>
     public static class UIFactory
     {
+        public static void SetHealth(RectTransform fill, float fraction, Color healthy)
+        {
+            if (fill == null) return;
+            fill.localScale = new Vector3(Mathf.Clamp01(fraction), 1f, 1f);
+            fill.GetComponent<Image>().color = fraction <= .25f ? new Color(.94f,.12f,.1f) :
+                fraction <= .5f ? new Color(1f,.76f,.06f) : healthy;
+        }
+
         public static RectTransform Rect(string name, Transform parent, Vector2 anchor, Vector2 pivot, Vector2 pos, Vector2 size)
         {
             var go = new GameObject(name, typeof(RectTransform));

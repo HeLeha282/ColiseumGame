@@ -73,6 +73,9 @@ MonoBehaviour:
   - name: music_battle_1
     folder: Music
     clip: {fileID: 8300000, guid: 7cd31d0fe28f483498fd03ff53f5fb43, type: 3}
+  - name: player_hurt
+    folder: SFX/Player
+    clip: {fileID: 8300000, guid: 3e9659b547725934b92d2202005163cd, type: 3}
   - name: sword_dash
     folder: SFX/Player
     clip: {fileID: 8300000, guid: ba377bb4c25241e389b00c89a6e439e7, type: 3}

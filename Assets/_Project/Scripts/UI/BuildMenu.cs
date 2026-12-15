@@ -29,6 +29,13 @@ namespace ColiseumGame
         private void Awake()
         {
             Instance = this;
+            descriptionText.enableAutoSizing = true;
+            descriptionText.fontSizeMin = 16;
+            descriptionText.fontSizeMax = 22;
+            var label = buttonTemplate.GetComponentInChildren<TMP_Text>(true);
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 16;
+            label.fontSizeMax = 25;
             buttonTemplate.gameObject.SetActive(false);
             closeButton.onClick.AddListener(Close);
             panel.SetActive(false);

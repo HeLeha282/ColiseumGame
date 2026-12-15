@@ -29,6 +29,7 @@ MonoBehaviour:
   portalRegenPercent: 0.05
   barricadeCost: 30
   barricadeHP: 250
+  upgradeMultiplier: 1.25
   minTowerDistance: 4
   routeClearance: 1.6
   portalClearance: 7

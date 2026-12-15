@@ -64,6 +64,8 @@ namespace ColiseumGame
         [Tooltip("Как далеко от игрока можно ставить")]
         public float maxBuildDistance = 16f;
         [Range(0f, 1f)] public float sellRefund = 0.75f;
+        [Min(1f)] public float upgradeMultiplier = 1.25f;
+        public int UpgradePrice(int price) => Mathf.CeilToInt(price * upgradeMultiplier);
 
         [Header("Экономика волн")]
         [Tooltip("Бонус за волну без урона порталу (доля от бонуса волны)")]

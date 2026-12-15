@@ -13,7 +13,7 @@ namespace ColiseumGame
     /// </summary>
     public class GameUI : MonoBehaviour
     {
-        private static readonly Color PanelColor = new Color(0.07f, 0.06f, 0.08f, 0.88f);
+        private static readonly Color PanelColor = new Color(0.035f, 0.075f, 0.115f, 0.94f);
         private static readonly Color Gold = new Color(1f, 0.85f, 0.45f);
 
         private GameManager gm;
@@ -38,6 +38,7 @@ namespace ColiseumGame
             prog = player != null ? player.GetComponent<PlayerProgression>() : null;
             abilities = player != null ? player.GetComponent<PlayerAbilities>() : null;
             placer = player != null ? player.GetComponent<TowerPlacer>() : null;
+            BuildOverlay();
             BuildHudInfo();
             BuildAbilityBar();
             BuildBuildBar();
@@ -68,6 +69,58 @@ namespace ColiseumGame
 
         // ---------------------------------------------------------------- построение
 
+        private GameObject guide;
+        private TextMeshProUGUI guideText;
+        private bool guideDismissed;
+
+        private void BuildOverlay()
+        {
+            var top = new Vector2(.5f, 1);
+            var left = new Vector2(0, 1);
+            var right = Vector2.one;
+            void Backplate(Vector2 anchor, Vector2 pos, Vector2 size)
+            {
+                var plate = Panel("Slate", transform, anchor, anchor, pos, size, PanelColor);
+                plate.raycastTarget = false;
+                plate.transform.SetAsFirstSibling();
+                Panel("Trim", plate.transform, top, top, Vector2.zero, new Vector2(size.x, 3), Gold).raycastTarget = false;
+            }
+            Backplate(left, new Vector2(12,-10), new Vector2(464,160));
+            Backplate(top, new Vector2(0,-10), new Vector2(750,94));
+            Backplate(right, new Vector2(-12,-10), new Vector2(380,104));
+
+            var vignette = Rect("Damage", transform, top, top, Vector2.zero, Vector2.zero);
+            Stretch(vignette);
+            vignette.SetAsFirstSibling();
+            vignette.gameObject.AddComponent<HitVignette>().raycastTarget = false;
+
+            var radar = Rect("Radar", transform, Vector2.right, new Vector2(.5f,.5f),
+                new Vector2(-162, 294), new Vector2(240,240));
+            radar.gameObject.AddComponent<ArenaRadar>().raycastTarget = false;
+
+            var card = Panel("Guide", transform, right, right, new Vector2(-24,-134), new Vector2(436,192), PanelColor);
+            guide = card.gameObject;
+            card.raycastTarget = false;
+            Panel("Trim", card.transform, left, left, Vector2.zero, new Vector2(4,192), Gold).raycastTarget = false;
+            guideText = Text("Lesson", card.transform, "", 21, TextAlignmentOptions.Left, Color.white);
+            guideText.margin = new Vector4(20,8,16,8);
+            guide.SetActive(false);
+        }
+
+        private void UpdateGuide(UnityEngine.InputSystem.Keyboard keyboard)
+        {
+            if (keyboard != null && keyboard.f1Key.wasPressedThisFrame) guideDismissed = !guideDismissed;
+            bool show = !guideDismissed && gm.WaveIndex == 0 && gm.Phase == GamePhase.Preparation && !UIState.GameplayBlocked;
+            guide.SetActive(show);
+            if (!show) return;
+            if (Tower.All.Count > 0)
+                guideText.text = "<color=#FFD36B><b>03   ЗАЩИТИ ПОРТАЛ</b></color>\nF у башни — улучшения. Tab — герой.\n1 — меч, 2 — лук. ЛКМ — атака.\nКрасная стрелка ведёт к врагу.\n<b>G</b> — начать волну    ·    F1 — скрыть";
+            else if (placer != null && placer.Active)
+                guideText.text = "<color=#FFD36B><b>02   ПОСТРОЙ БАШНЮ</b></color>\nНаведи прицел на голубое кольцо.\nКолесо или Q/R — выбрать башню.\nЗелёный силуэт — можно ставить.\n<b>ЛКМ</b> — построить    ·    F1 — скрыть";
+            else
+                guideText.text = "<color=#FFD36B><b>01   ПЕРВАЯ ОБОРОНА</b></color>\nЗащити голубой портал в центре.\nWASD — движение, мышь — обзор.\nПодойди к краю арены или к порталу.\n<b>3</b> — взять молоток    ·    F1 — скрыть";
+        }
+
         private void BuildHudInfo()
         {
             var tl = new Vector2(0f, 1f);
@@ -90,7 +143,8 @@ namespace ColiseumGame
             for (int i = 0; i < 3; i++)
             {
                 var box = Panel("Ability" + keys[i], transform, bl, bl, new Vector2(24f + i * 150f, 70f), new Vector2(140f, 64f), PanelColor);
-                var shade = Panel("Cooldown", box.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(140f, 64f), new Color(0f, 0f, 0f, 0.6f));
+                var shade = Panel("Cooldown", box.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(140f, 64f), new Color(.72f, .22f, .06f, .95f));
+                Panel("Trim", box.transform, Vector2.up, Vector2.up, Vector2.zero, new Vector2(140,3), Gold);
                 shade.rectTransform.pivot = new Vector2(0.5f, 0f);
                 abilityShades[i] = shade;
                 abilityTexts[i] = Text("Text", box.transform, "", 17f, TextAlignmentOptions.Center, Color.white);
@@ -99,11 +153,10 @@ namespace ColiseumGame
 
         private void BuildBuildBar()
         {
-            var bc = new Vector2(0.5f, 0f);
-            var p = Panel("BuildBar", transform, bc, bc, new Vector2(0f, 190f), new Vector2(1100f, 84f), PanelColor);
+            var p = Panel("BuildBar", transform, Vector2.zero, Vector2.zero, new Vector2(24, 178), new Vector2(670, 144), PanelColor);
             buildBar = p.gameObject;
-            buildName = Text("Name", Rect("NameRoot", p.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -6f), new Vector2(1080f, 40f)), "", 24f, TextAlignmentOptions.Center, Gold);
-            buildReason = Text("Reason", Rect("ReasonRoot", p.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 6f), new Vector2(1080f, 34f)), "", 19f, TextAlignmentOptions.Center, Color.white);
+            buildName = Text("Name", Rect("NameRoot", p.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -6f), new Vector2(640f, 68f)), "", 24f, TextAlignmentOptions.Center, Gold);
+            buildReason = Text("Reason", Rect("ReasonRoot", p.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 6f), new Vector2(640f, 64f)), "", 19f, TextAlignmentOptions.Center, Color.white);
             buildBar.SetActive(false);
         }
 
@@ -152,7 +205,7 @@ namespace ColiseumGame
 
         private void BuildSetup()
         {
-            var full = Panel("Setup", transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0.85f));
+            var full = Panel("Setup", transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.025f, 0.055f, 0.09f, 0.84f));
             Stretch(full.rectTransform);
             setupPanel = full.gameObject;
             var box = Rect("Box", full.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760f, 680f));
@@ -163,7 +216,7 @@ namespace ColiseumGame
             {
                 int idx = i;
                 var b = Button("Diff" + i, box, $"{diffs[i].name}\n<size=65%>{diffs[i].description}</size>",
-                    i == gm.Balance.defaultDifficulty ? new Color(0.35f, 0.25f, 0.12f) : new Color(0.2f, 0.18f, 0.22f), 30f, () => gm.SelectDifficulty(idx));
+                    i == gm.Balance.defaultDifficulty ? new Color(0.43f, 0.28f, 0.12f) : new Color(0.09f, 0.18f, 0.23f), 30f, () => gm.SelectDifficulty(idx));
                 Height(b, 110f);
             }
             // Настройки графики (их же переключает F10 в любой момент)
@@ -178,7 +231,7 @@ namespace ColiseumGame
             for (int i = 0; i < 3; i++)
             {
                 int lvl = i;
-                var gb = Button("Gfx" + i, row, GraphicsQuality.Names[i], new Color(0.2f, 0.18f, 0.22f), 24f,
+                var gb = Button("Gfx" + i, row, GraphicsQuality.Names[i], new Color(0.09f, 0.18f, 0.23f), 24f,
                     () => GraphicsQuality.Apply((GraphicsQuality.Level)lvl));
                 graphicsButtons[i] = gb;
             }
@@ -194,7 +247,7 @@ namespace ColiseumGame
             for (int i = 0; i < 3; i++)
                 if (graphicsButtons[i] != null)
                     graphicsButtons[i].GetComponent<Image>().color = i == (int)GraphicsQuality.Current
-                        ? new Color(0.35f, 0.25f, 0.12f) : new Color(0.2f, 0.18f, 0.22f);
+                        ? new Color(0.43f, 0.28f, 0.12f) : new Color(0.09f, 0.18f, 0.23f);
         }
 
         private void OnGraphicsChanged()
@@ -216,9 +269,9 @@ namespace ColiseumGame
 
         private void BuildHeroPanel()
         {
-            var p = Panel("HeroPanel", transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(1000f, 700f), new Color(0.06f, 0.05f, 0.07f, 0.95f));
+            var p = Panel("HeroPanel", transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(1000f, 790f), new Color(0.035f, 0.075f, 0.115f, 0.97f));
             heroPanel = p.gameObject;
-            heroContent = Rect("Content", p.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(1000f, 700f));
+            heroContent = Rect("Content", p.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(1000f, 790f));
             VLayout(heroContent.gameObject, 18, 8f);
             heroPanel.SetActive(false);
         }
@@ -290,6 +343,9 @@ namespace ColiseumGame
                 b.interactable = prep && prog.Enchant != e && gm.CanAfford(prog.EnchantCost);
             }
 
+            Height(Text("Reactions", heroContent,
+                "Огонь + лёд — мощный удар    ·    Лёд + молния — цель получает больше урона\nОгонь + молния — взрыв и отбрасывание    ·    Пустота + другая стихия — урон от макс. HP",
+                18f, TextAlignmentOptions.Center, Gold), 48f);
             string q = prog.AbilitySlots[0] != null ? hero.Ability(prog.AbilitySlots[0])?.name : "—";
             string r = prog.AbilitySlots[1] != null ? hero.Ability(prog.AbilitySlots[1])?.name : "—";
             string ult = prog.UltimateId switch { "storm" => "Алая буря", "zero" => "Абсолютный ноль", _ => "Разлом Пустоты" };
@@ -350,6 +406,7 @@ namespace ColiseumGame
         {
             if (gm == null) return;
             var kb = UnityEngine.InputSystem.Keyboard.current;
+            UpdateGuide(kb);
             if (kb != null && kb.f10Key.wasPressedThisFrame) GraphicsQuality.Cycle();
             var input = InputReader.Instance;
             if (input != null && prog != null && gm.Phase != GamePhase.Setup && !UIState.ResultOpen)
@@ -391,8 +448,11 @@ namespace ColiseumGame
             {
                 string id = prog.AbilitySlots[i];
                 var def = id != null ? prog.Hero.Ability(id) : null;
-                abilityTexts[i].text = def != null ? $"<b>{(i == 0 ? "Q" : "R")}</b>\n<size=75%>{def.name}</size>" : $"<b>{(i == 0 ? "Q" : "R")}</b>\n<size=70%>навык не изучен</size>";
-                float cd = abilities != null && def != null ? abilities.Cooldown(i) / def.cooldown : 0f;
+                float seconds = abilities && def != null ? Mathf.Max(0, abilities.Cooldown(i)) : 0;
+                float cd = seconds > 0 ? seconds / Mathf.Max(.01f, def.cooldown) : 0;
+                string status = def == null ? "" : seconds > 0
+                    ? $"<color=#FFF29A>{Mathf.CeilToInt(seconds)} с</color>" : "<color=#84FFD0>готов</color>";
+                abilityTexts[i].text = $"<b>{(i == 0 ? "Q" : "R")}   {status}</b>\n<size=82%>{def?.name ?? "не изучен"}</size>";
                 abilityShades[i].rectTransform.localScale = new Vector3(1f, Mathf.Clamp01(cd), 1f);
             }
             string ult = prog.UltimateId switch { "storm" => "Алая буря", "zero" => "Абс. ноль", _ => "Разлом Пустоты" };
@@ -407,10 +467,10 @@ namespace ColiseumGame
             if (!on) return;
             var cfg = placer.Selected;
             if (cfg == null) return;
-            buildName.text = $"МОЛОТОК: <b>{cfg.displayName}</b> — {cfg.levels[0].cost}   <size=70%>{cfg.description}</size>";
+            buildName.text = $"МОЛОТОК: <b>{cfg.displayName}</b> — {cfg.levels[0].cost}\n<size=78%>{cfg.description}</size>";
             buildReason.text = placer.IsValid
-                ? "<color=#8CFF9A>ЛКМ — поставить</color> · колесо или Q/R — другая башня · ПКМ — убрать молоток"
-                : $"<color=#FF7A6A>{placer.Reason}</color> · колесо или Q/R — другая башня · ПКМ — убрать молоток";
+                ? "<color=#8CFF9A>ЛКМ — поставить</color>\nКолесо или Q/R — сменить башню    ·    ПКМ — убрать"
+                : $"<color=#FF7A6A>{placer.Reason}</color>\nКолесо или Q/R — сменить башню    ·    ПКМ — убрать";
         }
 
         private void UpdateIntro()
@@ -437,7 +497,7 @@ namespace ColiseumGame
             if (bossPanel.activeSelf != on) bossPanel.SetActive(on);
             if (!on) return;
             bossName.text = boss.Name + (boss.Enemy.Armor > 0f ? $"  <size=70%>броня {boss.Enemy.Armor:0}</size>" : "");
-            bossFill.localScale = new Vector3(boss.Enemy.Health.Fraction, 1f, 1f);
+            SetHealth(bossFill, boss.Enemy.Health.Fraction, new Color(.22f,.75f,.5f));
             bossHint.text = boss.Hint;
         }
     }

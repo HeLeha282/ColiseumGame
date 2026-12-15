@@ -12,8 +12,8 @@ namespace ColiseumGame.EditorTools
     ///   1-й ярус      r 30..38, y = 3
     ///   2-й ярус      r 38..45, y = 6   (4 арки-спавна во внешней стене)
     ///   внешняя стена r 45..46.5, до y = 11
-    /// Маршрут от каждой арки: по 2-му ярусу ~80° по часовой → пандус вниз на 1-й ярус →
-    /// ещё ~80° по 1-му ярусу → пандус на арену → к порталу. Получается спираль.
+    /// Маршрут от каждой арки: по 2-му ярусу 45° по часовой → пандус вниз на 1-й ярус →
+    /// ещё 45° по 1-му ярусу → пандус на арену → к порталу. Получается спираль.
     /// </summary>
     public static partial class PrototypeBuilder
     {
@@ -23,8 +23,8 @@ namespace ColiseumGame.EditorTools
         private const float WallR = 46.5f, WallY = 11f;
         private static readonly float[] ArchAngles = { 45f, 135f, 225f, 315f };
         // Лестницы между уровнями (те же числа — в ArtSource/Coliseum/v2/build_coliseum_v2.py: STAIR_T2/STAIR_T1)
-        private const float StairT2Offset = -89f;    // 2-й ярус → 1-й: через 89° от ворот по часовой
-        private const float StairT1Offset = -209f;   // 1-й ярус → арена: ещё через 120°
+        private const float StairT2Offset = -45f;    // 2-й ярус → 1-й: через 45° от ворот по часовой
+        private const float StairT1Offset = -90f;   // 1-й ярус → арена: ещё через 45°
         private const float StairRun = 4.5f;         // горизонтальная длина лестницы (3 м вниз)
         private const float StairWidth = 3.4f;
         private const float Tier1PathR = 31.6f;      // по 1-му ярусу враги идут ближе к арене — мимо подножий лестниц
@@ -147,10 +147,10 @@ namespace ColiseumGame.EditorTools
             var pts = new List<Vector3>
             {
                 Polar(44f, a, Tier2Y),                      // спавн в арке
-                Polar(42f, a - 15f, Tier2Y),
-                Polar(42f, a - 35f, Tier2Y),
-                Polar(42f, a - 55f, Tier2Y),
-                Polar(41.5f, a - 72f, Tier2Y),
+                Polar(42f, a - 10f, Tier2Y),
+                Polar(42f, a - 20f, Tier2Y),
+                Polar(42f, a - 30f, Tier2Y),
+                Polar(41.5f, a - 36f, Tier2Y),
                 Polar(40.2f, s2 + 5f, Tier2Y),
                 Polar(Tier1R + 1.2f, s2, Tier2Y),           // верх лестницы на 1-й ярус
                 Polar(Tier1R - StairRun - .9f, s2, Tier1Y), // низ лестницы
@@ -174,10 +174,10 @@ namespace ColiseumGame.EditorTools
                 MakeRoute(root.transform, "Route_" + i, i, 0, RouteColors[i], RoutePoints(a));
                 // Развилка (акт II+): пройти по 2-му ярусу мимо своей лестницы и спуститься по лестнице соседней арки
                 var alt = RoutePoints(a).GetRange(0, 4);
+                alt.Add(Polar(42.5f, a - 50f, Tier2Y));
                 alt.Add(Polar(42.5f, a - 75f, Tier2Y));
                 alt.Add(Polar(42.5f, a - 95f, Tier2Y));     // в стороне от верха своей лестницы
                 alt.Add(Polar(42.5f, a - 115f, Tier2Y));
-                alt.Add(Polar(42.5f, a - 135f, Tier2Y));
                 var next = RoutePoints(a - 90f);
                 alt.AddRange(next.GetRange(4, next.Count - 4));
                 MakeRoute(root.transform, "Route_" + i + "_Fork", i, 1, RouteColors[i], alt);

@@ -214,8 +214,7 @@ namespace ColiseumGame.EditorTools
             root.AddComponent<Health>();
 
             var body = Empty("Body", root.transform, Vector3.zero);
-            var capsule = Prim(PrimitiveType.Capsule, "Capsule", body, new Vector3(0f, 0.9f, 0f), new Vector3(0.8f, 0.9f, 0.8f), Mats["Player"]);
-            var visor = Box("Visor", body, new Vector3(0f, 1.45f, 0.33f), new Vector3(0.5f, 0.15f, 0.2f), Mats["Visor"]);
+            BuildRonin(body);
 
             // Камера смотрит чуть выше головы — персонаж оказывается ниже прицела и не мешает целиться.
             var cameraTarget = Empty("CameraTarget", root.transform, new Vector3(0f, 2.3f, 0f));
@@ -243,7 +242,7 @@ namespace ColiseumGame.EditorTools
 
             var cam = root.AddComponent<PlayerCameraController>();
             Assign(cam, ("config", config), ("cameraTarget", cameraTarget), ("head", head));
-            AssignArray(cam, "hideInFirstPerson", new Object[] { capsule.GetComponent<Renderer>(), visor.GetComponent<Renderer>() });
+            AssignArray(cam, "hideInFirstPerson", body.GetComponentsInChildren<Renderer>());
 
             var progression = root.AddComponent<PlayerProgression>();
             Assign(progression, ("hero", hero));
@@ -502,6 +501,7 @@ namespace ColiseumGame.EditorTools
             Prim(PrimitiveType.Sphere, "Crystal", head, Vector3.zero, Vector3.one * 0.7f, Material(MatDir, "TowerObeliskCrystal", Elements.Color(Element.Lightning), 2.5f));
             var muzzle = Empty("Muzzle", head, Vector3.zero);
             Assign(tower, ("config", cfg), ("head", head), ("muzzle", muzzle));
+            AddDetails(t, "Obelisk");
             return root;
         }
 
@@ -513,6 +513,7 @@ namespace ColiseumGame.EditorTools
             Prim(PrimitiveType.Cylinder, "Bowl", t, new Vector3(0f, 1.0f, 0f), new Vector3(1.4f, 0.25f, 1.4f), Mats["Steel"]);
             Prim(PrimitiveType.Sphere, "Fire", t, new Vector3(0f, 1.4f, 0f), new Vector3(1.0f, 0.8f, 1.0f), Mats["Explosion"]);
             Assign(tower, ("config", cfg));
+            AddDetails(t, "Brazier");
             return root;
         }
 
@@ -527,6 +528,7 @@ namespace ColiseumGame.EditorTools
             Box("Bolt", head, new Vector3(0f, 0.22f, 0.4f), new Vector3(0.1f, 0.1f, 1.3f), Mats["Steel"]);
             var muzzle = Empty("Muzzle", head, new Vector3(0f, 0.22f, 1.2f));
             Assign(tower, ("config", cfg), ("head", head), ("muzzle", muzzle), ("projectilePrefab", projectile.GetComponent<TowerProjectile>()));
+            AddDetails(t, "Scorpion");
             return root;
         }
 
@@ -543,6 +545,7 @@ namespace ColiseumGame.EditorTools
             Box("Roof", t, new Vector3(0f, 2.35f, 0f), new Vector3(2.2f, 0.25f, 2.2f), Mats["StoneDark"]);
             Prim(PrimitiveType.Sphere, "Orb", t, new Vector3(0f, 1.2f, 0f), Vector3.one * 0.6f, Material(MatDir, "TowerSanctuaryOrb", new Color(1f, 0.85f, 0.4f), 2.5f));
             Assign(tower, ("config", cfg));
+            AddDetails(t, "Sanctuary");
             return root;
         }
 

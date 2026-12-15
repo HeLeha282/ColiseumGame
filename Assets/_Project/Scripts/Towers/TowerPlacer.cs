@@ -29,6 +29,45 @@ namespace ColiseumGame
         private Vector3 point;
         private static readonly RaycastHit[] Hits = new RaycastHit[16];
 
+        public Vector3[] Sites { get; private set; }
+        private LineRenderer[] markers;
+        private void Start()
+        {
+            Sites = PlacementRules.BuildSites(GameManager.Instance.Balance);
+            markers = new LineRenderer[Sites.Length];
+        }
+
+        private bool SnapToSite(ref Vector3 aim)
+        {
+            float best = 3.2f;
+            int selectedSite = -1;
+            for (int i = 0; i < Sites.Length; i++)
+            {
+                var site = Sites[i];
+                float distance = Vector3.Distance(transform.position, site);
+                bool visible = distance <= GameManager.Instance.Balance.maxBuildDistance + 3;
+                foreach (var tower in Tower.All)
+                    if ((tower.transform.position - site).sqrMagnitude < 1f) visible = false;
+                if (visible && markers[i] == null)
+                {
+                    markers[i] = MakeCircle("TowerSite");
+                    markers[i].positionCount = 8;
+                    markers[i].widthMultiplier = .14f;
+                    DrawCircle(markers[i], site, 1.45f, new Color(.22f, .89f, 1f));
+                }
+                if (markers[i] != null) markers[i].enabled = visible;
+                float d = Vector3.Distance(site, aim);
+                if (d < best && Mathf.Abs(site.y - aim.y) < .45f)
+                {
+                    best = d;
+                    selectedSite = i;
+                }
+            }
+            if (selectedSite < 0) return false;
+            aim = Sites[selectedSite];
+            return true;
+        }
+
         private void Awake() => Instance = this;
 
         public void SetActive(bool value)
@@ -62,13 +101,19 @@ namespace ColiseumGame
             if (cfg == null) return;
 
             bool hasPoint = Aim(out point, out Vector3 normal, out bool hitTower);
+            bool snapped = SnapToSite(ref point);
             IsValid = false;
             if (!hasPoint) Reason = "Наведи прицел на площадку";
             else if (hitTower) Reason = "Здесь уже стоит башня";
-            else IsValid = PlacementRules.Check(cfg, point, normal, transform.position, out string reason) ? true : (Reason = reason) == null;
+            else if (!snapped) Reason = "Наведи прицел на голубое кольцо";
+            else
+            {
+                IsValid = PlacementRules.Check(cfg, point, normal, transform.position, out string reason);
+                Reason = reason;
+            }
             if (IsValid) Reason = "";
 
-            ShowGhost(cfg, hasPoint);
+            ShowGhost(cfg, hasPoint && snapped && !hitTower);
             ShowAuras(true);
             if (hasPoint && input != null && input.AttackPressed)
             {
@@ -232,6 +277,8 @@ namespace ColiseumGame
 
         private void HideAll()
         {
+            if (markers != null)
+                foreach (var marker in markers) if (marker != null) marker.enabled = false;
             foreach (var g in ghosts.Values) if (g != null && g.activeSelf) g.SetActive(false);
             if (rangeCircle != null) rangeCircle.enabled = false;
             foreach (var lr in auraCircles.Values) if (lr != null) lr.enabled = false;

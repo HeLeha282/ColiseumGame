@@ -41,11 +41,8 @@ MonoBehaviour:
     duration: 0
     element: 0
   - id: skyslam
-    name: "\u0423\u0434\u0430\u0440 \u0441 \u043D\u0435\u0431\u0430"
-    description: "\u041F\u0440\u044B\u0436\u043E\u043A \u0432\u043F\u0435\u0440\u0451\u0434
-      \u0438 \u0443\u0434\u0430\u0440 \u043F\u043E \u043E\u0431\u043B\u0430\u0441\u0442\u0438
-      \u043F\u0440\u0438 \u043F\u0440\u0438\u0437\u0435\u043C\u043B\u0435\u043D\u0438\u0438
-      (\u0441\u0438\u043B\u044C\u043D\u0435\u0435 \u0441 \u0432\u044B\u0441\u043E\u0442\u044B)"
+    name: "Удар в прыжке"
+    description: "С земли — прыжок вперёд, в воздухе — удар вниз. С высоты более 2,5 м урон ×1,5."
     cooldown: 11
     damageMul: 3
     radius: 4.5
@@ -139,9 +136,8 @@ MonoBehaviour:
     maxStacks: 1
     minLevel: 1
   - id: skyslam
-    name: "\u0423\u0434\u0430\u0440 \u0441 \u043D\u0435\u0431\u0430"
-    description: "\u041D\u0430\u0432\u044B\u043A: \u043F\u0440\u044B\u0436\u043E\u043A
-      \u0438 \u0443\u0434\u0430\u0440 \u043F\u043E \u043E\u0431\u043B\u0430\u0441\u0442\u0438"
+    name: "Удар в прыжке"
+    description: "Прыжок с ударом по области. В воздухе — сразу вниз."
     branch: 1
     kind: 1
     abilityId: skyslam

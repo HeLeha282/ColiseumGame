@@ -17,7 +17,7 @@ namespace ColiseumGame
 
         public void SetHealth(float fraction)
         {
-            if (fill != null) fill.localScale = new Vector3(Mathf.Clamp01(fraction), 1f, 1f);
+            UIFactory.SetHealth(fill, fraction, new Color(.23f,.72f,.42f));
         }
 
         public void SetArmor(float fraction)

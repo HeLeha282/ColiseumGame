@@ -366,7 +366,7 @@ namespace ColiseumGame.EditorTools
                 h.abilities = new[]
                 {
                     AB("reap", "Жатва", "Круговой удар; 30% урона возвращается здоровьем", 9f, 2.2f, 3.8f, 0f),
-                    AB("skyslam", "Удар с неба", "Прыжок вперёд и удар по области при приземлении (сильнее с высоты)", 11f, 3f, 4.5f, 0f),
+                    AB("skyslam", "Удар в прыжке", "С земли — прыжок вперёд, в воздухе — удар вниз. С высоты более 2,5 м урон ×1,5.", 11f, 3f, 4.5f, 0f),
                     AB("firedash", "Огненный рывок", "Рывок, оставляющий горящий след", 8f, 1.2f, 7f, 3f, Element.Fire),
                     AB("frostnova", "Ледяная нова", "Замораживает всех вокруг", 14f, 1f, 6f, 2.2f, Element.Ice),
                     AB("chain", "Цепная молния", "Молния от врага под прицелом на 7 целей; сбивает летунов", 10f, 1.4f, 7f, 0f, Element.Lightning),
@@ -379,7 +379,7 @@ namespace ColiseumGame.EditorTools
                     HP("swift", "Быстрые ноги", "+10% к скорости бега", PerkBranch.General, PerkKind.MoveSpeed, 0.1f, 2),
                     HP("focus", "Сосредоточение", "+25% к накоплению Фокуса", PerkBranch.General, PerkKind.FocusGain, 0.25f, 2),
                     HP("reap", "Жатва", "Навык: круговой удар с вампиризмом", PerkBranch.Warrior, PerkKind.Ability, ability: "reap"),
-                    HP("skyslam", "Удар с неба", "Навык: прыжок и удар по области", PerkBranch.Warrior, PerkKind.Ability, ability: "skyslam"),
+                    HP("skyslam", "Удар в прыжке", "Прыжок с ударом по области. В воздухе — сразу вниз.", PerkBranch.Warrior, PerkKind.Ability, ability: "skyslam"),
                     HP("berserk", "Берсерк", "Чем меньше здоровья, тем сильнее удары (до +60%)", PerkBranch.Warrior, PerkKind.Berserk),
                     HP("heavy", "Тяжёлая рука", "+20% к урону меча", PerkBranch.Warrior, PerkKind.SwordDamage, 0.2f, 3),
                     HP("breaker", "Разрушитель брони", "Броня боссов снимается вдвое быстрее", PerkBranch.Warrior, PerkKind.ArmorBreaker, 1f),

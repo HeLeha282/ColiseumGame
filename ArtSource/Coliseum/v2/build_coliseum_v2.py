@@ -3,7 +3,7 @@
 #
 # Геймплейная геометрия НЕ меняется (коллайдеры в Unity остаются из PrototypeBuilder.Level.cs):
 #   арена r 0..30 (y=0), 1-й ярус r 30..38 (y=3), 2-й ярус r 38..45 (y=6), стена r 45..46.5 до y=11,
-#   ворота на 45/135/225/315°, пандусы T2→T1 (r=37, a-80→a-98) и T1→арена (r=29, a-175→a-197).
+#   ворота на 45/135/225/315°, лестницы T2→T1 (a-45°) и T1→арена (a-90°).
 # Здесь только визуал. Всё, что выше/дальше стены (трибуны, внешняя аркада, руины, холмы) — декор.
 #
 # Координаты: U(r, угол Unity, высота) даёт точку Blender, которая после экспорта FBX
@@ -12,7 +12,7 @@
 import bpy, bmesh, math, random, os
 from mathutils import Vector, Matrix
 
-V2_DIR = r"C:\Users\А ну типо да\Desktop\ColizeunGame\ArtSource\Coliseum\v2"
+V2_DIR = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(V2_DIR, "textures_v2.py"), encoding="utf-8").read())
 
 ARENA_R, T1_R, T1_Y, T2_R, T2_Y, WALL_R, WALL_Y = 30.0, 38.0, 3.0, 45.0, 6.0, 46.5, 11.0
@@ -44,8 +44,8 @@ def near_any(deg, centers, half):
 def in_ranges(deg, ranges):
     return any(abs(dangle(deg, (lo + hi) * .5)) <= (hi - lo) * .5 for lo, hi in ranges)
 
-RAMP_T1_ARENA = [(a - 209 - 5.8, a - 209 + 5.8) for a in ARCHES]
-RAMP_T2_T1 = [(a - 89 - 4.6, a - 89 + 4.6) for a in ARCHES]
+RAMP_T1_ARENA = [(a - 90 - 5.8, a - 90 + 5.8) for a in ARCHES]
+RAMP_T2_T1 = [(a - 45 - 4.6, a - 45 + 4.6) for a in ARCHES]
 
 
 class F:
@@ -691,11 +691,11 @@ def gate(b, deg):
 
 
 # Лестницы между уровнями: прямые, перпендикулярно стене (как на референсе), выходят из верхнего уровня вниз.
-# Стоят вразбежку: со 2-го яруса — через 89° от ворот, с 1-го яруса на арену — ещё через 120°,
+# Стоят вразбежку: со 2-го яруса — через 45° от ворот, с 1-го яруса на арену — ещё через 45°,
 # поэтому врагам приходится пройти часть каждого уровня. Те же числа — в PrototypeBuilder.Level.cs.
 STAIR_W = 3.6
-STAIR_T2 = (-89.0, T1_R, T2_Y, T1_R - 4.5, T1_Y)       # (смещение угла от ворот, r верх, y верх, r низ, y низ)
-STAIR_T1 = (-209.0, ARENA_R, T1_Y, ARENA_R - 4.5, 0.0)
+STAIR_T2 = (-45.0, T1_R, T2_Y, T1_R - 4.5, T1_Y)       # (смещение угла от ворот, r верх, y верх, r низ, y низ)
+STAIR_T1 = (-90.0, ARENA_R, T1_Y, ARENA_R - 4.5, 0.0)
 
 
 def stairs(b, deg, r_top, y_top, r_bot, y_bot, floor, width=STAIR_W):

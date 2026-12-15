@@ -142,6 +142,9 @@ namespace ColiseumGame
                 };
                 string perks = "";
                 foreach (var p in new[] { perk4, perk5, hybrid }) if (p != null) perks += (perks == "" ? "\n" : " · ") + p.name;
+                if (perk5 != null && hybrid == null && !System.Array.Exists(config.perks, p => p.tier == 6))
+                    perks += "\nСлияние сохраняет ветку и стихию, добавляя половину бонуса другой ветки.";
+                if (hybrid != null && hybrid.tier < 6) perks += " (слияние, 50%)";
                 return kind + (element != Element.None ? $" · {Elements.Name(element)}" : "") + perks;
             }
         }
@@ -152,7 +155,7 @@ namespace ColiseumGame
             bool prep = CanManage;
             if (level < config.levels.Length - 1)
             {
-                int cost = config.levels[level + 1].cost;
+                int cost = GM.Balance.UpgradePrice(config.levels[level + 1].cost);
                 options.Add(new MenuOption($"Улучшить до ур.{level + 2} — {cost}", prep && GM.CanAfford(cost), () => Buy(cost, () => level++)));
             }
             else if (perk4 == null)
@@ -177,8 +180,9 @@ namespace ColiseumGame
                         bool otherBranch = p.tier == 4 ? p != perk4 : p.parent != perk4.id;
                         if (!otherBranch) continue;
                         var perk = p;
-                        options.Add(new MenuOption($"Гибрид: {p.name} (50%) — {config.hybridCost}", prep && GM.CanAfford(config.hybridCost),
-                            () => Buy(config.hybridCost, () => hybrid = perk)));
+                        int price = GM.Balance.UpgradePrice(config.hybridCost);
+                        options.Add(new MenuOption($"Слияние · {p.name} — {price}\n<size=65%>Базовый эффект: {p.description} · сила 50%</size>", prep && GM.CanAfford(price),
+                            () => Buy(price, () => hybrid = perk)));
                     }
             }
             int refund = Mathf.RoundToInt(TotalInvested * GM.Balance.sellRefund);
@@ -187,7 +191,8 @@ namespace ColiseumGame
 
         private void AddPerkOption(List<MenuOption> options, TowerPerk p, bool prep, System.Action set)
         {
-            options.Add(new MenuOption($"{p.name} — {p.cost}\n<size=70%>{p.description}</size>", prep && GM.CanAfford(p.cost), () => Buy(p.cost, set)));
+            int price = GM.Balance.UpgradePrice(p.cost);
+            options.Add(new MenuOption($"{p.name} — {price}\n<size=70%>{p.description}</size>", prep && GM.CanAfford(price), () => Buy(price, set)));
         }
 
         private void Buy(int cost, System.Action change)

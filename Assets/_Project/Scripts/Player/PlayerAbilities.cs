@@ -37,6 +37,7 @@ namespace ColiseumGame
         private void Update()
         {
             for (int i = 0; i < 2; i++) if (cooldowns[i] > 0f) cooldowns[i] -= Time.deltaTime;
+            if (!player.IsAlive) slamPending = false;
             var input = InputReader.Instance;
             if (input == null || !player.IsAlive || UIState.GameplayBlocked || IsCastingUltimate) return;
             if (combat.Weapon == WeaponType.Hammer) return;   // Q/R в режиме стройки листают башни
@@ -79,7 +80,7 @@ namespace ColiseumGame
                         Vfx.Flash(pos + Vector3.up + Random.insideUnitSphere * a.radius * 0.7f, new Color(0.6f, 0.02f, 0.02f), 0.35f, 0.4f);
                     break;
                 }
-                case "skyslam":   // Удар с неба: прыжок вперёд и удар по области при приземлении
+                case "skyslam":   // Удар в прыжке: прыжок вперёд и удар по области при приземлении
                     slamPending = true;
                     slamDamage = Base * a.damageMul;
                     player.Leap(AimUtil.CameraForwardFlat() * 7f, 11f);
@@ -171,6 +172,7 @@ namespace ColiseumGame
         {
             if (!slamPending) return;
             slamPending = false;
+            AudioManager.Sfx("sword_swing_heavy");
             var a = Hero.Ability("skyslam");
             float radius = a != null ? a.radius : 4f;
             float dmg = slamDamage * (fall > 2.5f ? 1.5f : 1f);

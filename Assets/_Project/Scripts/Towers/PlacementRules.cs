@@ -8,13 +8,37 @@ namespace ColiseumGame
     /// </summary>
     public static class PlacementRules
     {
-        // Площадки Колизея (как в PrototypeBuilder.Level): высота и кольцо радиусов
-        private static readonly (float y, float rMin, float rMax)[] Levels =
+        // Геометрия постоянна в течение матча. Подбираем площадки под самую широкую башню.
+        public static Vector3[] BuildSites(GameBalance balance)
         {
-            (0f, 0f, 28.6f),
-            (3f, 30.6f, 37.4f),
-            (6f, 38.6f, 44.4f),
-        };
+            var routes = Object.FindObjectsOfType<Route>();
+            var spots = Object.FindObjectsOfType<BarricadeSpot>();
+            var sites = new System.Collections.Generic.List<Vector3>();
+            float footprint = 0f;
+            foreach (var type in balance.towerTypes) footprint = Mathf.Max(footprint, type.footprint);
+
+            void Ring(float r, float y, int count, float offset)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    float a = (offset + i * 360f / count) * Mathf.Deg2Rad;
+                    var point = new Vector3(r * Mathf.Cos(a), y, r * Mathf.Sin(a));
+                    if (y == 0 && r < balance.portalClearance) continue;
+                    if (System.Array.Exists(spots, spot => Vector3.Distance(spot.transform.position, point)
+                        < balance.barricadeClearance + footprint)) continue;
+                    if (System.Array.Exists(routes, route => DistanceToRoute(route, point)
+                        < balance.routeClearance + footprint * .5f)) continue;
+                    sites.Add(point);
+                }
+            }
+            Ring(9, 0, 8, 0);
+            Ring(15, 0, 12, 0);
+            Ring(22, 0, 16, 0);
+            Ring(27, 0, 20, 0);
+            Ring(35, 3, 24, 0);
+            Ring(39.6f, 6, 24, 0);
+            return sites.ToArray();
+        }
 
         /// <param name="checkReach">false — не проверять «далеко от игрока» (для бота).</param>
         public static bool Check(TowerConfig cfg, Vector3 point, Vector3 normal, Vector3 playerPos, out string reason, bool checkReach = true)
@@ -28,14 +52,8 @@ namespace ColiseumGame
             if (!gm.CanAfford(cfg.levels[0].cost)) { reason = "Не хватает эссенции"; return false; }
             if (normal.y < 0.92f) { reason = "Нужна ровная площадка"; return false; }
 
-            Vector3 flat = new Vector3(point.x, 0f, point.z);
-            float r = flat.magnitude;
-            bool onLevel = false;
-            foreach (var l in Levels)
-                if (Mathf.Abs(point.y - l.y) < 0.4f && r >= l.rMin + cfg.footprint * 0.5f && r <= l.rMax - cfg.footprint * 0.5f) onLevel = true;
-            if (!onLevel) { reason = "Сюда нельзя: только арена и дорожки ярусов"; return false; }
-            if (point.y < 1f && r < b.portalClearance) { reason = "Слишком близко к порталу"; return false; }
-
+            if (System.Array.IndexOf(TowerPlacer.Instance.Sites, point) < 0)
+            { reason = "Выбери отмеченную площадку"; return false; }
             Vector3 pp = playerPos; pp.y = point.y;
             float dist = Vector3.Distance(pp, point);
             if (checkReach && dist > b.maxBuildDistance) { reason = "Слишком далеко — подойди ближе"; return false; }
@@ -54,12 +72,6 @@ namespace ColiseumGame
                 if (Vector3.Distance(t.transform.position, point) < min) { reason = $"Слишком близко к другой башне (нужно {min:0.#} м)"; return false; }
             }
 
-            foreach (var spot in Object.FindObjectsOfType<BarricadeSpot>())
-                if (Vector3.Distance(spot.transform.position, point) < b.barricadeClearance + cfg.footprint) { reason = "Здесь место для баррикады"; return false; }
-
-            float clearance = b.routeClearance + cfg.footprint * 0.5f;
-            foreach (var route in Object.FindObjectsOfType<Route>())
-                if (DistanceToRoute(route, point) < clearance) { reason = "Нельзя на пути врагов"; return false; }
             return true;
         }
 

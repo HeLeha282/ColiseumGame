@@ -15,6 +15,7 @@ namespace ColiseumGame
         public float Fraction => Max > 0f ? Current / Max : 0f;
 
         public event Action Changed;
+        public event Action<float> Damaged;
         public event Action Died;
 
         /// <summary>Задать максимум и вылечить полностью.</summary>
@@ -40,6 +41,7 @@ namespace ColiseumGame
             if (!IsAlive || amount <= 0f) return 0f;
             float dealt = Mathf.Min(amount, Current);
             Current -= dealt;
+            Damaged?.Invoke(dealt);
             Changed?.Invoke();
             if (Current <= 0f)
             {

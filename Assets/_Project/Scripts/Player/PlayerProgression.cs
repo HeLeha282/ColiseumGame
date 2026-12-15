@@ -152,7 +152,7 @@ namespace ColiseumGame
         public int UpgradeCost(WeaponType w)
         {
             int lvl = w == WeaponType.Sword ? SwordLevel : BowLevel;
-            return lvl >= 5 ? 0 : hero.weaponUpgradeCosts[Mathf.Clamp(lvl - 1, 0, hero.weaponUpgradeCosts.Length - 1)];
+            return lvl >= 5 ? 0 : GameManager.Instance.Balance.UpgradePrice(hero.weaponUpgradeCosts[Mathf.Clamp(lvl - 1, 0, hero.weaponUpgradeCosts.Length - 1)]);
         }
 
         public bool UpgradeWeapon(WeaponType w)

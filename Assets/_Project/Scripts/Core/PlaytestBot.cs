@@ -128,7 +128,7 @@ namespace ColiseumGame
                 var cfg = types[typeCursor % types.Length];
                 if (!gm.CanAfford(cfg.levels[0].cost)) return;   // копим на башню
                 // Места ищем, только когда на башню хватает (иначе правила отбросят все точки), и пересчитываем пустой список
-                if (spots == null || spots.Count == 0) spots = FindSpots(cfg);
+                if (spots == null || spots.Count == 0) spots = FindSpots();
                 bool placed = false;
                 foreach (var p in spots)
                     if (TowerPlacer.Instance.TryPlaceAt(cfg, p)) { typeCursor++; placed = true; break; }
@@ -166,23 +166,19 @@ namespace ColiseumGame
         }
 
         /// <summary>Места для башен: допустимые точки, отсортированные по тому, сколько маршрута в радиусе 12 м.</summary>
-        private static List<Vector3> FindSpots(TowerConfig cfg)
+        private static List<Vector3> FindSpots()
         {
             var routes = FindObjectsOfType<Route>();
             var scored = new List<(Vector3 p, int score)>();
-            for (float r = 8f; r < 45f; r += 1.5f)
-                for (int a = 0; a < 360; a += 8)
-                {
-                    float y = r < 30f ? 0f : r < 38f ? 3f : 6f;
-                    var p = new Vector3(r * Mathf.Cos(a * Mathf.Deg2Rad), y + 0.01f, r * Mathf.Sin(a * Mathf.Deg2Rad));
-                    if (!PlacementRules.Check(cfg, p, Vector3.up, p + new Vector3(1000f, 0f, 0f), out _, false)) continue;
-                    int score = 0;
-                    foreach (var route in routes)
-                        for (int i = 0; i < route.Count; i++)
-                            if (Vector3.Distance(route.GetPoint(i), p) < 12f) score++;
-                    // Арена у портала важнее: сюда сходятся все маршруты и долетают летуны.
-                    scored.Add((p, score + (r < 14f ? 25 : r < 20f ? 10 : 0)));
-                }
+            foreach (var p in TowerPlacer.Instance.Sites)
+            {
+                float r = p.magnitude;
+                int score = 0;
+                foreach (var route in routes)
+                    for (int i = 0; i < route.Count; i++)
+                        if (Vector3.Distance(route.GetPoint(i), p) < 12f) score++;
+                scored.Add((p, score + (r < 14f ? 25 : r < 20f ? 10 : 0)));
+            }
             scored.Sort((x, y) => y.score.CompareTo(x.score));
             return scored.ConvertAll(s => s.p);
         }
